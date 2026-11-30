@@ -33,15 +33,16 @@ Building one of the changed pieces as a proof of concept is optional, and earns 
 
 | Criterion | Weight | What a strong answer looks like |
 |---|---|---|
-| Explains your design | 12.5% | You say why you made each choice, and what you rejected and why. |
-| Handles what-if questions | 12.5% | You reason out loud about load, cost and change, instead of guessing. |
+| Your presentation | 5% | Your demo works and shows the platform running, your pitch is clear, and you finish on time. |
+| Explains your design | 10% | You say why you made each choice, and what you rejected and why. |
+| Handles what-if questions | 10% | You reason out loud about load, cost and change, instead of guessing. |
 | Defends your redesign | 10% | You link each change to the new requirement, and you know its cost and its risks. |
 
 Each criterion is scored on four levels: missing, partial, solid and excellent.
 
 ### Who scores
 
-Your board is the other students with your launch customer, plus me. I score each criterion, and so does each of your peers, on the same four levels. Each peer also writes one line on why. Your board mark is 80% my score and 20% the average of your peers' scores. Peers score on their own, and nobody sees anyone else's scores.
+Your board is the other students with your launch customer, plus me. I score all four criteria, and so does each of your peers, on the same four levels. Each peer also writes one line on why. Your board mark is 80% my score and 20% the average of your peers' scores. Peers score on their own, and nobody sees anyone else's scores.
 
 ### The questions
 
