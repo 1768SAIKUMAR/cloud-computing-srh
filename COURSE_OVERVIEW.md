@@ -78,7 +78,7 @@ Everything goes in your fork of this repo, due **Sunday 13 December**:
 
 ### The architecture board
 
-Each of you gets about 10 minutes: a live demo of your platform, your redesign pitch, and questions. Students present grouped by launch customer, shippers 1 to 4 on 14 December and 5 to 7 on 16 December, so the three designs for each customer come back to back. Your board is the other two students with your launch customer, plus me. They already know the customer, so no time goes on context: they ask the questions, and I do the scoring.
+Each of you gets about 10 minutes: a live demo of your platform, your redesign pitch, and questions. Students present grouped by launch customer, shippers 1 to 4 on 14 December and 5 to 7 on 16 December, so the three designs for each customer come back to back. Your board is the other two students with your launch customer, plus me. They already know the customer, so no time goes on context: they ask the questions, and they score you alongside me. Their scores count for 20% of your board mark. The questions and how scoring works are in [project/marking.md](project/marking.md).
 
 ## Assessment
 

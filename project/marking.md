@@ -38,3 +38,28 @@ Building one of the changed pieces as a proof of concept is optional, and earns 
 | Defends your redesign | 10% | You link each change to the new requirement, and you know its cost and its risks. |
 
 Each criterion is scored on four levels: missing, partial, solid and excellent.
+
+### Who scores
+
+Your board is the other students with your launch customer, plus me. I score each criterion, and so does each of your peers, on the same four levels. Each peer also writes one line on why. Your board mark is 80% my score and 20% the average of your peers' scores. Peers score on their own, and nobody sees anyone else's scores.
+
+### The questions
+
+Each board covers these six questions. Your peers ask them; I add follow-ups. You don't get them in this order, and they're worded to fit your design.
+
+**Explains your design**
+
+1. Take one event from where it arrives to where your launch customer sees it. Which service touches it at each step, and why that one?
+2. Pick one choice you made, such as Kafka or Pub/Sub, Lambda or Kappa, or a machine size. What did you reject, and why?
+
+**Handles what-if questions**
+
+3. Your launch customer's volume goes up ten times. What runs out first, and what do you change?
+4. This month's bill comes in 30% over budget. What do you cut first, and what does your launch customer lose?
+
+**Defends your redesign**
+
+5. Which parts of your redesign answer the new requirement? What did you change, and what did you keep?
+6. How do you get from today's platform to the new one without losing data, and what does it cost each month?
+
+Follow-ups can be about anything you hand in, including your prompts: be ready to show one and say what you changed in the output.
