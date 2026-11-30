@@ -27,18 +27,28 @@ In session 11 you get the evolution brief. You design your platform's response t
 - a migration plan: how you get from today's platform to the new one without losing data;
 - section 5 of your report.
 
-Building one of the changed pieces as a proof of concept is optional, and earns credit.
+You present the redesign at the board with your diagram, not a demo, so you don't have to build any of it. If you do build one changed piece as a proof of concept, hand it in with the rest; it isn't demoed.
 
 ## The board (35%)
 
 | Criterion | Weight | What a strong answer looks like |
 |---|---|---|
-| Your presentation | 5% | Your demo works and shows the platform running, your pitch is clear, and you finish on time. |
+| Your presentation | 5% | Your live demo works, your redesign pitch is clear, and you finish on time. |
 | Explains your design | 10% | You say why you made each choice, and what you rejected and why. |
 | Handles what-if questions | 10% | You reason out loud about load, cost and change, instead of guessing. |
 | Defends your redesign | 10% | You link each change to the new requirement, and you know its cost and its risks. |
 
 Each criterion is scored on four levels: missing, partial, solid and excellent.
+
+### Your 10 minutes
+
+| Part | Time | What you show |
+|---|---|---|
+| Demo of your platform | 3 min | Live, in your own project: events arriving now and flowing through your pipeline into BigQuery; one query or dashboard that answers a question your launch customer cares about, such as carrier reliability or spend; and how fresh the data is against your target. |
+| Redesign pitch | 2 min | Your updated diagram and what changed. No demo. |
+| Questions | about 5 min | The six questions below, then follow-ups. |
+
+Wake your cluster and start your producers before the board starts: a GKE node takes about 10 minutes to wake. Have screenshots ready in case the network fails.
 
 ### Who scores
 
