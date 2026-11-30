@@ -73,6 +73,7 @@ Everything goes in your fork of this repo, due **Sunday 13 December**:
 - **A README** that explains your platform and lets someone else run it.
 - **Your code and Terraform.**
 - **A report of no more than 4 pages**, using the [template](project/report-template.md). It explains your thinking: why you made your choices, what you tried, what failed and what you changed.
+- **Your redesign:** an updated diagram, an ADR for each major change, a cost estimate and a migration plan. The list is in [project/marking.md](project/marking.md).
 - **A prompts folder** with the key AI prompts you used, and what you changed in the output.
 
 ### The architecture board
@@ -85,11 +86,11 @@ Each of you gets about 10 minutes: a live demo of your platform, your redesign p
 | --- | --- |
 | Attendance | 10% |
 | Project: your platform (40%) and its redesign (15%) | 55% |
-| Performance at the board: questions on your project and your AI use | 35% |
+| Performance at the board: questions on your project | 35% |
 
 Every component is individual.
 
-There is no written exam. Details are in [project/marking.md](project/marking.md).
+There is no written exam. What each component is marked on, including the redesign's hand-in and the board's criteria, is in [project/marking.md](project/marking.md).
 
 ## Using AI
 
