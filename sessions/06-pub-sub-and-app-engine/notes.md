@@ -25,7 +25,7 @@
 - Next week is practical. Wednesday covers production readiness: pipelines, and making your platform ready for production. The rest of Wednesday is the project lab, open time to finish building your platform. Break things and rebuild them: each workshop can be spun up and destroyed on its own.
 - Thursday 10 December is the evolution brief, released at the start of the session. It describes a change for your customers that should make you change your architecture. Thursday and Friday are for working out your redesign, talking it through with each other and with Shyam, and writing your report.
 - Hand in your fork by the end of Sunday 13 December: code, report and any prompts you used. That gives Shyam time to review before the board.
-- The board is Monday 14 (shippers 1 to 4) and Wednesday 16 December (shippers 5 to 7). Friday 18 December is a recap, and a session on AI and what it changes about everything in the course.
+- The board is Monday 14 and Wednesday 16 December. Friday 18 December is a recap, and a session on AI and what it changes about everything in the course.
 - Every session from now on is recorded.
 
 ### How you're marked
@@ -35,6 +35,7 @@
 - The report is at most 4 pages. Quality over quantity: grammar isn't marked. What counts is the decisions you made, why you made them, and your architecture. Write it like your ADRs, with a section on the redesign.
 - At the board, what matters most is that you can tell the story of what you chose and why, for your customer, and answer questions such as "why Kafka rather than Pub/Sub for this data?". An architecture board mainly cares about cost to build and run, how well it solves the problem, and security.
 - At the board you each get 15 minutes: a 10-minute presentation of your platform and your redesign, then 5 minutes of questions. Present however you like: slides, a document or your diagrams. A demo is optional; boards in industry usually see a presentation or a document to read beforehand, not a demo.
+- With 15 minutes each, the board doesn't fit in two sessions. After class it was split as shippers 1 to 3 on Monday 14, 4 to 6 on Wednesday 16, and 7 at the start of Friday 18 December.
 - The board's 35%: 5% your presentation, 10% explaining your design, 10% handling the what-if questions (from Shyam and from the other students), 10% defending your redesign.
 
 ### Recap: Kafka
