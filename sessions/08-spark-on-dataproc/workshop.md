@@ -93,7 +93,7 @@ JOB=$(gcloud dataflow jobs list --region europe-west3 --status=active --format="
 gcloud dataflow jobs drain $JOB --region europe-west3
 ```
 
-The drain takes 10 to 15 minutes. Start step 2's `terraform apply` while you wait: it uses no CPUs. Create the cluster only once the job shows **Drained**.
+The drain takes 10 to 15 minutes. Start step 2's `terraform apply` while you wait: it uses no CPUs. Then watch the step 3 demo on screen. Create the cluster only once the job shows **Drained**.
 
 Now the raw archive holds everything in the Kafka log. Both ways of building the table start from the same events.
 
@@ -126,15 +126,19 @@ gcloud dataproc clusters create freight-spark \
 
 It takes about 4 minutes. A warning about the bucket's lifecycle rules is expected: the bucket deletes files after 7 days, and your cluster lives for an hour. Your node uses 4 vCPUs and this cluster 4, which is your trial's limit: the Dataflow job has to be drained first.
 
-## 3. Look at the archive with Spark (10 min)
+## 3. Look at the archive with Spark (demo)
+
+Shyam runs this on screen while your live job drains in step 1, so you don't need to run it in class:
 
 ```bash
 ./run-batch.sh --explore
 ```
 
-The job reads every file in `gs://<project-id>-raw/events/`, which takes about 10 minutes for a week's archive, and prints the columns Spark found, how many messages there are, and a count per event type. The output appears in Cloud Shell; the full log is under **Dataproc → Jobs** in the console.
+The job reads every file in the archive and prints the columns Spark found, how many messages there are, and a count per event type. The output appears in Cloud Shell; the full log is under **Dataproc → Jobs** in the console.
 
 Read the columns carefully. You know this data, because you've been sending it for a week. Is everything there what you expected?
+
+To run it on your own archive later, it takes about 10 minutes for a week's files.
 
 ## 4. Write the reliability query (15 min)
 
@@ -180,7 +184,7 @@ When the lag is 0, the replay is done. Drain it the same way as in step 1, then 
 
 Run `compare.sql` in the BigQuery console: both tables side by side, carrier by carrier and day by day.
 
-Do they match? Where they don't, find out why. You have the raw archive, the replayed events and the Spark output from step 3 to work with.
+Do they match? Where they don't, find out why. You have the raw archive, the replayed events and what the step 3 demo showed to work with.
 
 ## Checkpoint
 
