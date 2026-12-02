@@ -45,6 +45,8 @@ kubectl -n kafka get pods                       # wait for the freight-dual pods
 kubectl apply -f producers.yaml
 ```
 
+For the first few minutes after the node wakes, `ocean-producer` may show `Error` or `CrashLoopBackOff`: it started before Kafka was ready. It recovers on its own once the brokers are up.
+
 And start yesterday's pipeline again, in your Beam environment:
 
 ```bash
@@ -63,9 +65,11 @@ After the lecture, stop the producers, so the Kafka log stops growing:
 kubectl -n kafka scale deployment/ocean-producer deployment/partner-feed --replicas=0
 ```
 
-Wait until the live job has caught up with the last of it. In a second tab, with yesterday's shortcuts:
+Wait until the live job has caught up with the last of it. In a second tab, bring back the `kafka-client` pod (it's a plain pod, so it's gone after every scale to zero) and set up yesterday's shortcuts:
 
 ```bash
+kubectl apply -f ~/cloud-computing-srh/sessions/05-kafka-on-gke/starter/kafka/client.yaml
+kubectl -n kafka wait pod/kafka-client --for=condition=Ready --timeout=120s
 B=freight-kafka-bootstrap:9092
 kk() { kubectl -n kafka exec -i kafka-client -- /opt/kafka/bin/"$1" "${@:2}"; }
 kk kafka-consumer-groups.sh --bootstrap-server $B --describe --group dataflow-live
@@ -77,6 +81,8 @@ When `LAG` is 0 on all three partitions, drain the job:
 JOB=$(gcloud dataflow jobs list --region europe-west3 --status=active --format="value(id)")
 gcloud dataflow jobs drain $JOB --region europe-west3
 ```
+
+The drain takes 10 to 15 minutes. Start step 2's `terraform apply` while you wait: it uses no CPUs. Create the cluster only once the job shows **Drained**.
 
 Now the raw archive holds everything in the Kafka log. Both ways of building the table start from the same events.
 
@@ -107,7 +113,7 @@ gcloud dataproc clusters create freight-spark \
   --service-account dataproc-worker@$PROJECT_ID.iam.gserviceaccount.com
 ```
 
-It takes about 2 minutes. Your node uses 4 vCPUs and this cluster 4, which is your trial's limit: the Dataflow job has to be drained first.
+It takes about 4 minutes. A warning about the bucket's lifecycle rules is expected: the bucket deletes files after 7 days, and your cluster lives for an hour. Your node uses 4 vCPUs and this cluster 4, which is your trial's limit: the Dataflow job has to be drained first.
 
 ## 3. Look at the archive with Spark (10 min)
 
@@ -115,7 +121,7 @@ It takes about 2 minutes. Your node uses 4 vCPUs and this cluster 4, which is yo
 ./run-batch.sh --explore
 ```
 
-The job reads every file in `gs://<project-id>-raw/events/` and prints the columns Spark found, how many messages there are, and a count per event type. The output appears in Cloud Shell; the full log is under **Dataproc → Jobs** in the console.
+The job reads every file in `gs://<project-id>-raw/events/`, which takes about 10 minutes for a week's archive, and prints the columns Spark found, how many messages there are, and a count per event type. The output appears in Cloud Shell; the full log is under **Dataproc → Jobs** in the console.
 
 Read the columns carefully. You know this data, because you've been sending it for a week. Is everything there what you expected?
 
@@ -200,6 +206,7 @@ terraform apply -var node_count=0
 Keep the tables, the archive and the Kafka disks: tomorrow uses them.
 
 ## If something goes wrong
+- **The drain doesn't finish after 15 minutes:** open the job in the Dataflow console and look at its logs. `KeyError: 'event_time'` means your session 7 `parse_event` doesn't drop bad events yet, so the job retries one message for ever and can't finish. Cancel it with `gcloud dataflow jobs cancel $JOB --region europe-west3`, finish session 7's TODO 1, and run its tests before step 6.
 
 - **Creating the cluster fails with `Permission 'dataproc.nodeGroups.create' denied`:** `terraform apply` only just switched on Dataproc, and its permissions take a few minutes to apply. Delete the failed cluster with `gcloud dataproc clusters delete freight-spark --region europe-west3 --quiet`, wait two minutes, and create it again.
 - **`Insufficient 'CPUS' quota` creating the cluster:** something else is still running. Check `gcloud dataflow jobs list --region europe-west3 --status=active` and drain it.
