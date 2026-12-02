@@ -11,6 +11,17 @@ Today you build the executive side's table, **carrier reliability per day**: of 
 
 Then you compare the two.
 
+**One query, two ways.** The logic lives in one SQL file, `reliability.sql`. Spark runs it over the raw archive; BigQuery runs the same file over the replayed events. So if the two tables differ, it isn't the query: it's the path the data took.
+
+**What to look for as you go.** Your checkpoint compares the two paths on four questions, so note the answers while you work:
+
+| | Lambda: batch job | Kappa: replay |
+| --- | --- | --- |
+| How long to rebuild the table? | | |
+| What does it cost to run? | | |
+| How much code to maintain? | | |
+| Do the tables match? | | |
+
 ## 0. Before the lecture: start today's traffic (10 min)
 
 Do this at the start of class, so traffic builds up while we talk.
@@ -173,7 +184,7 @@ Do they match? Where they don't, find out why. You have the raw archive, the rep
 
 ## Checkpoint
 
-`docs/lambda-vs-kappa.md` in your fork, one page:
+`docs/lambda-vs-kappa.md` in your fork, one page: the table from the start of this workshop, filled in, and your choice.
 
 - How long each path took to build the table, roughly, and what it cost to run
 - How much code each path needs you to maintain
