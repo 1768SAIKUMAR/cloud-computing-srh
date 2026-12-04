@@ -29,6 +29,8 @@ CI (continuous integration) means a machine checks every change you push. Yours 
 - **terraform:** is every `.tf` file formatted, and does every Terraform folder in your repo validate?
 - **python:** do the generator's tests and your session 7 pipeline tests pass?
 
+This is CI only. **CD** (continuous delivery) would go one step further and deploy every green merge: run `terraform apply`, push the image, relaunch the job. Yours can't yet, for two reasons. Your Terraform state lives in files in Cloud Shell, where GitHub can't see it, so it first has to move to a Cloud Storage bucket that both can reach. And CI needs a way into your project without a key in GitHub (the last stretch task). Until then you still deploy by hand, from a green `main`.
+
 **Give your token one more permission.** GitHub won't accept a workflow file from a token that isn't allowed to change workflows. On GitHub go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens**, open the token you made in session 3, and under **Repository permissions** set **Workflows** to **Read and write**. Save. The token itself doesn't change, so you paste the same one as before.
 
 **Add the pipeline:**
@@ -172,7 +174,7 @@ git push origin main
 
 - **Protect `main`.** In your fork's **Settings → Branches**, add a rule for `main` that requires the **terraform** and **python** checks to pass before a pull request can merge.
 - **A second alert.** Add a condition on `dataflow.googleapis.com/job/system_lag`, so you also hear when the pipeline is running but falling behind.
-- **`terraform plan` in CI.** Plan needs to read your project, so CI needs a way into Google Cloud. Don't put a service account key in GitHub: look up **Workload Identity Federation**, which lets GitHub Actions sign in to your project without one.
+- **Towards CD: `terraform plan` in CI.** Try it on this session's folder only. Plan needs two things CI doesn't have. Your state: move it to a Cloud Storage bucket with a `backend "gcs"` block and `terraform init -migrate-state`. And a way into Google Cloud: don't put a service account key in GitHub; look up **Workload Identity Federation**, which lets GitHub Actions sign in to your project without one. Once plan works on pull requests, running apply on merges to `main` is CD.
 
 ## Teardown
 
