@@ -129,6 +129,8 @@ The budget was created in step 3. Find it in **Billing → Budgets & alerts**. I
 
 It leaves out your free-trial credits on purpose: with them counted, your spend looks like zero. If your billing account is in euros, the budget is in euros too. Use the dollar figure anyway; it's close enough.
 
+**Expect an email soon, probably today.** Google checks budgets a few times a day. If your spend so far this month, without credits, puts you on track to pass the budget by the end of the month, you get "100% of budget expected to be reached". You haven't been charged anything extra and your credits still pay the bill; the budget is doing its job. Read it as the first answer for your cost estimate: at this rate, your platform costs more than your launch customer pays.
+
 Now find out what your platform has really cost. In **Billing → Reports**, pick your project, set the dates from 16 November to today, group by **Service**, and untick **Credits** under **Savings**. Copy the template and fill in the first table:
 
 ```bash
@@ -193,3 +195,4 @@ If you started anything in the project lab, switch it off before you leave, as i
 - **The alert never fires:** give it 10 minutes, then check that the right-hand dashboard chart climbs. If it stays at zero, your pipeline is still running and reading the events: drain it first.
 - **The alert fires as soon as you apply:** old events were already waiting in the subscription. Run the `seek` command, and the incident closes in a few minutes.
 - **No email:** look in your spam folder, and check `alert_email` in `terraform.tfvars`.
+- **"100% of budget expected to be reached" straight after you apply:** that's the forecast warning from step 4, not a charge. Your spend this month is on track to pass your launch customer's budget. Put that in your cost estimate.
