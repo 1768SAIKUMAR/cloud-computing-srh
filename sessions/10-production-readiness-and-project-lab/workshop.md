@@ -59,9 +59,11 @@ If **python** is red, read the failing test's name. Most often it's a session 7 
 ```bash
 git checkout -b try-ci
 sed -i 's/^  dataset_id = var.dataset_id/dataset_id = var.dataset_id/' sessions/08-spark-on-dataproc/starter/main.tf
-git commit -am "A badly formatted change"
+git commit -m "A badly formatted change" sessions/08-spark-on-dataproc/starter/main.tf
 git push origin try-ci
 ```
+
+Naming the file commits only that file. Earlier workshops left other files changed in your copy, such as the project ID session 8 wrote into `producers.yaml`, and they don't belong in this change.
 
 On GitHub, open a pull request from `try-ci`. **Check the base:** GitHub suggests the course repo first. Change **base repository** to your own fork, base `main`. After a minute the pull request shows a red cross on **terraform**. Open it: the diff in the log shows the line Terraform wanted indented.
 
@@ -69,7 +71,8 @@ Fix it the way you would at work, and push again to the same branch:
 
 ```bash
 terraform fmt -recursive
-git commit -am "terraform fmt"
+git status --short                              # what fmt changed
+git commit -m "terraform fmt" sessions/08-spark-on-dataproc/starter/main.tf
 git push origin try-ci
 ```
 
