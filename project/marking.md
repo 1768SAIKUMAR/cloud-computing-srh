@@ -38,7 +38,7 @@ You present the redesign at the board with your diagram, so you don't have to bu
 | Handles what-if questions | 10% | You reason out loud about load, cost and change, instead of guessing. |
 | Defends your redesign | 10% | You link each change to the new requirement, and you know its cost and its risks. |
 
-Each criterion is scored on four levels: missing, partial, solid and excellent. Everyone on the board scores against this table, peers and me alike:
+I score each criterion on four levels: missing, partial, solid and excellent. Peers use the same table as a guide (see "Who scores").
 
 | Level | Your presentation | Explains your design | Handles what-if questions | Defends your redesign |
 |---|---|---|---|---|
@@ -58,9 +58,11 @@ Present in whatever format you like: slides, a document or your diagrams. A live
 
 ### Who scores
 
-Your board is the other students with your launch customer, plus me. I score all four criteria, and so does each of your peers, on the same four levels. Each peer also writes one line on why. Your board mark is 80% my score and 20% the average of your peers' scores. Peers score on their own, and nobody sees anyone else's scores.
+Your board is your group: the other students with your launch customer, plus me. I score all four criteria on the levels above. Your peers rate you from 1 to 5 on three of them: explains your design, handles what-if questions, and defends your redesign. Use the table as a guide: 1 is missing, 5 is excellent.
 
-You score on a short form, straight after each presentation and before the next one starts: scan the QR code on screen, pick a level for each criterion from the table above, and write one line on why. A score without a reason doesn't count. It takes about two minutes.
+Peers rate in Mentimeter, straight after each presentation and before the next one starts: join with the code on screen and move three sliders. It takes under a minute. Votes are anonymous, and nobody sees the results. Don't rate yourself, and only rate the people in your own group.
+
+Your board mark is 80% my score and 20% your peers' average.
 
 ### The questions
 
