@@ -2,7 +2,7 @@
 
 **Time:** the whole session after a short introduction, on your own, mostly on paper and in your fork. Nothing needs to run on Google Cloud today: leave the cluster at zero nodes.
 
-Your company has raised money, and your platform has to grow up. The [evolution brief](brief.md) has six changes for everyone and one for your launch customer. You don't build the new platform: you design it, cost it, and plan the move. Today you get the first version of each part; tomorrow's redesign lab finishes it.
+Your company has raised money, and your platform has to grow up. The [evolution brief](brief.md) has six changes for everyone and two for your launch customer. You don't build the new platform: you design it, cost it, and plan the move. Today you get the first version of each part; tomorrow's redesign lab finishes it.
 
 Ask as you go. Arguing about a design with someone else with the same launch customer is a good use of the time, as long as you each write your own.
 

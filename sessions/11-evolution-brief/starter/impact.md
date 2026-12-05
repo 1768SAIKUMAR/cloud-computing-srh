@@ -4,7 +4,7 @@ Launch customer: <name>
 
 ## Requirement by requirement
 
-One row for each requirement in the brief: the six for everyone, then your launch customer's.
+One row for each requirement in the brief: the six for everyone, then your launch customer's two.
 
 | Requirement | What it touches in today's platform | Keep, change, add or remove | Priority |
 |---|---|---|---|
@@ -14,7 +14,8 @@ One row for each requirement in the brief: the six for everyone, then your launc
 | 4. A bigger team | | | |
 | 5. An API for shippers | | | |
 | 6. A market benchmark | | | |
-| Your launch customer's requirement | | | |
+| Your launch customer: requirement 1 | | | |
+| Your launch customer: requirement 2 | | | |
 
 Priority: **now** (in the redesign), **later** (planned, with a reason it can wait), or **push back** (you'd tell the company no, and why).
 

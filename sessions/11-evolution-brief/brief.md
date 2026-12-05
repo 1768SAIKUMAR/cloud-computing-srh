@@ -56,33 +56,49 @@ Your launch customer's freshness and reliability targets stay as they are, unles
 
 ## What changes for your launch customer
 
+Two requirements each.
+
 ### SHP01 · Alpine Outdoor
 
 Alpine is moving to quarterly contracts and wants a cheaper service. **Budget down to $15 per shipper per month. In return, freshness relaxes to 1 hour.** Decide what you'd stop running, and what Alpine loses.
+
+**Also: Alpine starts shipping by rail from China to Europe.** Two new rail lanes, CNCKG → DEDUI and CNWUH → DEHAM. The rail operators don't stream anything: each sends a CSV file of the week's movements by SFTP every Monday.
 
 ### SHP02 · Nordic Home
 
 Nordic Home plans its store openings around arrivals and wants to see delays coming. **Every morning, a predicted arrival date for each open container, with how accurate last month's predictions were.** Its planners will act on these predictions, so they must know when to trust them.
 
+**Also: a quarterly carrier scorecard.** On-time performance per carrier per lane, sent to Nordic Home's buyers each quarter. Once a scorecard is sent it never changes, even if late events arrive afterwards, and any scorecard from the past can be produced again exactly as it was sent.
+
 ### SHP03 · Brightwave Electronics
 
 Product launches bring bursts. **For 48 hours around each launch, Brightwave's air traffic is 20 times normal, and a delay on a launch lane must reach its team within 2 minutes.** Outside launches, nothing changes, and neither does the budget.
+
+**Also: launch shipments are secret until launch day.** Only five named people at Brightwave may see them, and nobody at your company may see them either, except whoever is on call when something goes wrong.
 
 ### SHP04 · Greenleaf Foods
 
 Greenleaf is fitting its refrigerated containers with sensors. **Each container sends a temperature reading every minute while it's at sea, and a reading outside the safe range must reach the warehouse team within 60 seconds.** Keep the readings for a year, for claims.
 
+**Also: tell the right warehouse when a vessel slips.** When a vessel carrying Greenleaf's containers is expected more than 12 hours late, a message goes to the team at the destination warehouse within 5 minutes, and only to that team.
+
 ### SHP05 · Vertex Auto Parts
 
 Vertex's factories want to act before a production line stops. **Every day, a list of ocean shipments at risk of arriving late, each with the air lanes that could replace it.** The list has to combine ocean and air data, which today live in separate parts of your platform.
+
+**Also: feed Vertex's own system.** Every night, a file of every open shipment's status, in the format Vertex's ERP expects, delivered to Vertex's SFTP server. If Vertex changes the format, it gives you a month's notice.
 
 ### SHP06 · Coastline Fashion
 
 Coastline wants its 40 merchandisers to answer their own questions. **Self-service dashboards on spend and reliability, refreshed hourly, without raising the budget.** Every refresh costs something; decide how much each one may cost.
 
+**Also: three years of history.** Coastline's merchandisers want trends across three seasons, so keep three years of events and spend, still within the same budget. Most of it will hardly ever be read.
+
 ### SHP07 · Helix Pharma
 
 Helix is audited under pharmaceutical rules (GDP). **Keep every event, and every change to every figure you report, for 7 years, and be able to show an auditor where any number came from.** Nothing reported may be changed without a record of who changed it and why.
+
+**Also: a person must answer.** When a temperature-controlled shipment is delayed, a named person on call must acknowledge it within 10 minutes, day or night. If nobody does, it goes to the next person on the list.
 
 ## What you hand in
 

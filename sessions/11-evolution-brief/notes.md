@@ -2,7 +2,7 @@
 
 ## Planned
 - Recap of session 10: production readiness.
-- The evolution brief: six changes for everyone, and one for your launch customer.
+- The evolution brief: six changes for everyone, and two for your launch customer.
 - You can't do it all: now, later, push back.
 - Migrating without losing data.
 - What you hand in, and when.
