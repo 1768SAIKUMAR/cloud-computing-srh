@@ -60,7 +60,7 @@ Two requirements each.
 
 ### SHP01 · Alpine Outdoor
 
-Alpine is moving to quarterly contracts and wants a cheaper service. **Budget down to $15 per shipper per month. In return, freshness relaxes to 1 hour.** Decide what you'd stop running, and what Alpine loses.
+Alpine is moving to quarterly contracts and wants a cheaper service. **Budget down to $30 per shipper per month. In return, freshness relaxes to 1 hour.** Decide what you'd stop running, and what Alpine loses.
 
 **Also: Alpine starts shipping by rail from China to Europe.** Two new rail lanes, CNCKG → DEDUI and CNWUH → DEHAM. The rail operators don't stream anything: each sends a CSV file of the week's movements by SFTP every Monday.
 
