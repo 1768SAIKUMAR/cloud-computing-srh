@@ -18,7 +18,7 @@ Over the next six months the company onboards 24 more shippers, so the platform 
 
 The company now prices the platform per shipper, so it needs to know what each one costs to serve.
 
-- **Your budget changes meaning.** Your launch customer's budget is now the average the platform may cost **per shipper**, across all 25. Shared parts are split between them.
+- **Your budget changes meaning.** One platform serving many shippers should make each one cheaper to serve. So the average the platform may cost **per shipper**, across all 25, is **half your launch customer's budget**. Shared parts are split between them.
 - **Show the cost of one more shipper:** what the 26th adds to the monthly bill.
 
 ### 3. Staying up
@@ -60,7 +60,7 @@ Two requirements each.
 
 ### SHP01 · Alpine Outdoor
 
-Alpine is moving to quarterly contracts and wants a cheaper service. **Budget down to $30 per shipper per month. In return, freshness relaxes to 1 hour.** Decide what you'd stop running, and what Alpine loses.
+Alpine is moving to quarterly contracts and wants a cheaper service. **Budget down to $15 per shipper per month. In return, freshness relaxes to 1 hour.** Decide what you'd stop running, and what Alpine loses.
 
 **Also: Alpine starts shipping by rail from China to Europe.** Two new rail lanes, CNCKG → DEDUI and CNWUH → DEHAM. The rail operators don't stream anything: each sends a CSV file of the week's movements by SFTP every Monday.
 
