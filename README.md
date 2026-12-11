@@ -35,3 +35,7 @@ Sessions run 16:30–19:00 in seminar room 1.4.
 - `project/` — brief, report template, marking criteria
 - `architecture/` — reference architecture
 - `event-generator/` — the shipment event generator used from session 2
+
+## How I'd hear the platform has stopped being fresh
+
+A Cloud Monitoring alert (Terraform in `sessions/10-production-readiness-and-project-lab/starter`) emails me when the oldest unread air event in the `air-events-dataflow` subscription is older than **20 minutes**. My launch customer, Coastline Fashion (SHP06), has a freshness target of **30 minutes**, so the alert fires about 10 minutes before the target breaks. A $25/month budget (SHP06's budget) emails me at 50% and 90% of spend, and when the forecast passes 100%.
