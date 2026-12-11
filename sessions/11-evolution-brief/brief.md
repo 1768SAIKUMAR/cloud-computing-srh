@@ -102,7 +102,7 @@ Helix is audited under pharmaceutical rules (GDP). **Keep every event, and every
 
 ## What you hand in
 
-As in [project/marking.md](../../project/marking.md), in your fork, by Sunday 13 December:
+As in [project/marking.md](../../project/marking.md), in your fork, by Sunday 20 December:
 
 - an updated architecture diagram;
 - an ADR for each major change;
