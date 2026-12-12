@@ -1,6 +1,8 @@
 # Cost estimate
 
-Launch customer: Coastline Fashion, SHP06 (budget €25 per month; my billing account is in euros)
+Launch customer: Coastline Fashion, SHP06 (budget **$60 per month**, raised from $25 on 12 Dec 2026; redesign: **$30 per shipper, $750 for all 25**)
+
+My billing account is in euros. At roughly €1 ≈ $1.15, $60 is about €52 and $30 is about €26. The gaps below are so large that the exchange rate doesn't change any conclusion.
 
 ## What you've spent so far
 
@@ -38,6 +40,28 @@ Method: the bill shows charges on 7 days, so I scaled each service from 7 days t
 
 ## Against the budget
 
-- **Over budget by about €275 a month: roughly 12 times SHP06's €25.**
+- **Over budget even after the raise: about €300 (≈ $345) against $60, roughly 6 times SHP06's budget.**
 - **The most expensive part is the always-on cluster and streaming job** (GKE, its nodes and Dataflow: about €280 of the €300). They cost money every hour, even when no events arrive. SHP06 only needs data within 30 minutes, so it does not need a stream processed second by second.
 - **What I'd change first:** drop Kafka on GKE and use Pub/Sub only (already in the platform, near free at this volume), and replace the always-on Dataflow job with a small job every 15 minutes (Cloud Run job or a scheduled BigQuery load). Data would be up to 15 minutes old instead of seconds, still inside SHP06's 30-minute target. SHP06 loses second-by-second updates, which it does not need.
+
+## Cost at 25 shippers (the redesign)
+
+The redesign (`docs/architecture/v2.md`) keeps v1's serverless design: no Kafka, no GKE, no always-on Dataflow, the parts that made the table above €300 a month. Data at four times today's volume is still only a few GB a month in total. Prices are list prices for `europe-west3`, rounded up, **without counting any free tiers**.
+
+| Part | Shared or per shipper | Per month, all 25 | Per shipper |
+|---|---|---|---|
+| Pub/Sub (events in, two subscriptions) | Shared | €1 | €0.04 |
+| BigQuery queries: hourly aggregates, daily benchmark, daily split, dashboards (about 1.5 TB) | Per shipper | €11 | €0.44 |
+| BigQuery storage, up to 3 years, mostly long-term | Per shipper | €1 | €0.04 |
+| Cloud Storage: landing bucket + dual-region archive with turbo replication | Per shipper | €1 | €0.04 |
+| API: Cloud Run + API Gateway + hourly snapshots | Shared | €1 | €0.04 |
+| Monitoring and logging | Shared | €3 | €0.12 |
+| Dev project (same parts, almost no data) | Shared | €3 | €0.12 |
+| Terraform state bucket, Scheduler, Secret Manager | Shared | €1 | €0.04 |
+| **Total** | | **about €22** | **about €0.90** |
+
+- **Against the budget:** about €0.90 (≈ $1) per shipper against $30, so about 3% of the budget; about €22 (≈ $25) for all 25 against $750. It already fitted before the budgets were raised. The budget alert moves to $750 for all 25 shippers.
+- **The 26th shipper adds about €0.50 a month:** its own queries, storage and archive. The shared parts don't grow.
+- **Biggest line:** BigQuery queries. They are capped (100 MB per dashboard refresh, ADR 006) and the API reads snapshots instead of querying (ADR 005), so heavy use can't push the bill up on its own.
+- **If the bill came in 30% over:** first lower the dashboard refresh from hourly to every 2 hours (half the refresh queries), then turn off turbo replication, which keeps the data in two regions but with a longer replication delay.
+- **What I'd add with the higher budget: nothing yet.** None of Coastline's targets needs an always-on Dataflow job or a cluster, so I don't add them back. If a shipper later asks for faster dashboards (BI Engine) or faster recovery from a region loss, the room is there, and I'd write a new ADR for it.
