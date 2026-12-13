@@ -4,6 +4,17 @@ Launch customer: Coastline Fashion, SHP06 (budget **$60 per month**, raised from
 
 My billing account is in euros. At roughly €1 ≈ $1.15, $60 is about €52 and $30 is about €26. The gaps below are so large that the exchange rate doesn't change any conclusion.
 
+## At a glance: against the new budgets
+
+| Version | Cost per month | Budget | Fits? |
+|---|---|---|---|
+| **Workshop platform**, running 24/7 (Kafka on GKE + Dataflow) | about €300 (≈ $345) | $60 | **No**, about 6 times over |
+| **v1, my design for Coastline** (Pub/Sub + BigQuery + Cloud Storage, nothing always on) | about €5 (≈ $6) | $60 | **Yes** |
+| **v2, redesign for 25 shippers**, per shipper | about €0.90 (≈ $1) | $30 | **Yes** |
+| **v2, redesign for 25 shippers**, all 25 | about €22 (≈ $25) | $750 | **Yes** |
+
+My design already fitted the old $25 budget, so the raise changes nothing in it. The workshop version doesn't fit even at $60, which is why my design drops Kafka and the always-on Dataflow job (ADR 007).
+
 ## What you've spent so far
 
 From **Billing → Reports**: project `cc-saikumar`, 16 Nov to 12 Dec 2026, grouped by **Service**. The figures are the **Usage cost** column: the real cost before the free-trial credits paid it.
