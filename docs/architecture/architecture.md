@@ -2,6 +2,8 @@
 
 Adapted from the reference platform (`architecture/`). Coastline's targets: **freshness 30 minutes**, reliability **60% ocean / 90% air**, budget **$25 per month**, focus **cost**.
 
+> **Update 12 Dec 2026:** Coastline's budget was raised to **$60 per month**. This design already fitted $25, so nothing changes. The redesign for 25 shippers is in `v2.md`.
+
 - **LIVE** = must meet the 30-minute freshness target.
 - **BATCH** = runs on a schedule.
 - ✗ grey dashed boxes = in the reference platform, but removed for this customer.

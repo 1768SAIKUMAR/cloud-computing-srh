@@ -3,6 +3,8 @@
 ## Status
 Proposed
 
+Update 12 Dec 2026: the budget was raised to $60 per month. The decision stands: it already fitted $25.
+
 Date: 2026-11-20
 
 ## Context
