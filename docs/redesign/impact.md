@@ -21,6 +21,8 @@ Priority: **now** (in the redesign), **later** (planned, with a reason it can wa
 
 **Push back:** a full second-region copy of BigQuery (managed cross-region replication needs the Enterprise Plus edition, which would cost more than the rest of the platform together). Instead, a region loss loses at most 15 minutes of data (dual-region archive) but takes **about 4 hours** to rebuild from it. I'd tell the company that a region loss sits outside the 99.5% promise, or that keeping it inside costs a lot more.
 
+**Not doing: AI.** Nothing in the brief asks for a model, and Coastline's focus is cost. A model on every event costs money per call and can give wrong answers that must be checked, so I leave it out. Later, free-text delay reasons from carriers could be classified with BigQuery's AI functions, costed like any other part and validated like any other input.
+
 ## Where the requirements pull against each other
 
 - **Delete a shipper within 30 days vs a raw archive I never delete, and vs three years of history.** Decided: the raw landing zone keeps mixed events for only **30 days** (lifecycle rule), and a daily job splits them into the per-shipper archive. Deleting a shipper means deleting one prefix plus `DELETE … WHERE shipper_id = …` in BigQuery, all within 30 days. Three years of history applies only while a shipper is a customer.
