@@ -25,7 +25,7 @@ We chose **snapshots (option 2)** for the API, because hourly data meets every f
 We chose **the threshold (option 2)** for the benchmark. A daily scheduled query writes `benchmark_lane_carrier` with no `shipper_id` column at all, so it can't leak one shipper's rows, and it only includes current shippers.
 
 ## Consequences
-- **Cost:** about €1 a month for the API at 25 shippers (Cloud Run and API Gateway free tiers cover most calls); the benchmark is one daily query over a few GB.
+- **Cost:** about €1 a month for the API at 25 shippers, even without free tiers (API Gateway is about $3 per million calls, and Cloud Run scales to zero); the benchmark is one daily query over a few GB.
 - **Freshness:** API data up to 1 hour old; benchmark up to 1 day old, as the brief allows.
 - **Complexity:** one service, one gateway config, one key per shipper (created by the onboarding module).
 - **What gets harder:** a shipper wanting live (seconds-old) data through the API would need option 1 or 3. Lanes with few shippers, such as new rail lanes, show no benchmark until enough shippers use them.

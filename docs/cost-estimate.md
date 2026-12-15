@@ -8,7 +8,7 @@ My billing account is in euros. At roughly €1 ≈ $1.15, $60 is about €52 an
 
 | Version | Cost per month | Budget | Fits? |
 |---|---|---|---|
-| **Workshop platform**, running 24/7 (Kafka on GKE + Dataflow) | about €300 (≈ $345) | $60 | **No**, about 6 times over |
+| **Workshop platform**, running 24/7 (Kafka on GKE + Dataflow) | about €280 (≈ $320) | $60 | **No**, over 5 times over |
 | **v1, my design for Coastline** (Pub/Sub + BigQuery + Cloud Storage, nothing always on) | about €5 (≈ $6) | $60 | **Yes** |
 | **v2, redesign for 25 shippers**, per shipper | about €0.90 (≈ $1) | $30 | **Yes** |
 | **v2, redesign for 25 shippers**, all 25 | about €22 (≈ $25) | $750 | **Yes** |
@@ -31,33 +31,34 @@ From **Billing → Reports**: project `cc-saikumar`, 16 Nov to 12 Dec 2026, grou
 | App Engine | €0.00 | Not used |
 | Networking | €3.59 | Load balancer and traffic for the cluster |
 | Cloud Monitoring | €0.73 | Alert, dashboard and metrics |
-| **Total** | **€48.88** | Charged on 7 days, 18 to 24 Nov |
+| **Total** | **€48.88** | About €23 in November, €26 from 1 to 12 December |
 
-Kubernetes Engine is 70% of everything spent; with Compute Engine it is 91%. The cluster was left running after the workshop and only deleted on 11 Dec.
+Kubernetes Engine is 70% of everything spent; with Compute Engine it is 91%. The two behave differently: GKE charges a management fee of $0.10 for **every hour the cluster exists, even with 0 nodes** (€34.22 is about 16 days of that fee), while the node (€10.20) only cost money while it ran in the workshops. The cluster was left in place after the workshops and only deleted on 11 Dec.
 
 ## What it would cost for a month in production
 
-Method: the bill shows charges on 7 days, so I scaled each service from 7 days to a 30-day month running every hour (730 hours). Dataflow only ran for short periods, so its line is an estimate for one small streaming worker running all month.
+Method: every part running every hour of a 30-day month (730 hours), at list prices for `europe-west3`, without credits or free tiers. My bill can't be scaled directly, because the parts ran for different lengths of time (the cluster fee for about 16 days, the node and Dataflow only during workshops). Prices marked ≈ are rounded; check them in the [pricing calculator](https://cloud.google.com/products/calculator).
 
 | Part of your platform | What runs | Per month |
 |---|---|---|
-| Kafka on GKE | 1-node cluster (e2-standard-4), always on | €149 |
-| Cluster nodes and VMs | Compute Engine behind the cluster | €44 |
-| Networking | Load balancer and traffic | €16 |
+| GKE cluster fee | $0.10 an hour × 730 hours, for as long as the cluster exists | €63 |
+| Kafka node | 1 × e2-standard-4, always on (≈ €0.15 an hour) | ≈ €110 |
+| Kafka disks | 3 × 10 GB persistent disks | ≈ €2 |
+| Networking | Traffic between the node, Kafka, Dataflow and the internet | ≈ €10 |
 | Live pipeline | Dataflow streaming job, 1 worker, always on (estimate) | €90 |
 | Monitoring | Alert, dashboard, metrics | €3 |
 | Storage, Pub/Sub, BigQuery | Batch files, events, warehouse tables | €1 |
-| **Total** | | **about €300** |
+| **Total** | | **about €280** |
 
 ## Against the budget
 
-- **Over budget even after the raise: about €300 (≈ $345) against $60, roughly 6 times SHP06's budget.**
-- **The most expensive part is the always-on cluster and streaming job** (GKE, its nodes and Dataflow: about €280 of the €300). They cost money every hour, even when no events arrive. SHP06 only needs data within 30 minutes, so it does not need a stream processed second by second.
+- **Over budget even after the raise: about €280 (≈ $320) against $60, over 5 times SHP06's budget.**
+- **The most expensive part is the always-on cluster and streaming job** (the GKE cluster, its node and Dataflow: about €265 of the €280). They cost money every hour, even when no events arrive. SHP06 only needs data within 30 minutes, so it does not need a stream processed second by second.
 - **What I'd change first:** drop Kafka on GKE and use Pub/Sub only (already in the platform, near free at this volume), and replace the always-on Dataflow job with a small job every 15 minutes (Cloud Run job or a scheduled BigQuery load). Data would be up to 15 minutes old instead of seconds, still inside SHP06's 30-minute target. SHP06 loses second-by-second updates, which it does not need.
 
 ## Cost at 25 shippers (the redesign)
 
-The redesign (`docs/architecture/v2.md`) keeps v1's serverless design: no Kafka, no GKE, no always-on Dataflow, the parts that made the table above €300 a month. Data at four times today's volume is still only a few GB a month in total. Prices are list prices for `europe-west3`, rounded up, **without counting any free tiers**.
+The redesign (`docs/architecture/v2.md`) keeps v1's serverless design: no Kafka, no GKE, no always-on Dataflow, the parts that made the table above about €280 a month. Data at four times today's volume is still only a few GB a month in total. Prices are list prices for `europe-west3`, rounded up, **without counting any free tiers**.
 
 | Part | Shared or per shipper | Per month, all 25 | Per shipper |
 |---|---|---|---|

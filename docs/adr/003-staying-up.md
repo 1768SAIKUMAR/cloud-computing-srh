@@ -8,7 +8,7 @@ Date: 2026-12-12
 ## Context
 Contracts now promise that the ops view is available **99.5% of every month** (under 4 hours of downtime). Losing one zone must not take the platform down, and losing a whole region may lose at most **one hour of data**. Budget: $30 per shipper per month on average ($750 in total).
 
-During the course, Kafka ran on a single-zone GKE cluster in `europe-west3-a`. It was 70% of my bill (€34.22 of €48.88) and would be about €200 a month on its own if it ran all month (`docs/cost-estimate.md`). My v1 design already replaced it with Pub/Sub.
+During the course, Kafka ran on a single-zone GKE cluster in `europe-west3-a`. It was 70% of my bill (€34.22 of €48.88) and would be about €175 a month on its own if it ran all month (cluster fee, node and disks) (`docs/cost-estimate.md`). My v1 design already replaced it with Pub/Sub.
 
 ## Options considered
 1. **Make the cluster regional:** a regional GKE cluster with nodes in three zones, plus Kafka replicated across them. Survives a zone, but about three times the node cost, still one region, and more to run.

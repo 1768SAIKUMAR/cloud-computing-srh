@@ -55,7 +55,7 @@ The evolution brief asks for 25 shippers, cost per shipper, 99.5% uptime, a bigg
 
 ## 4. What I learned from v1, and what v2 does about it
 
-- **Always-on parts dominate the bill.** My real cost from 16 Nov to 12 Dec was **€48.88**, and **91%** of it was the Kafka cluster on GKE and its node. Running all month, the platform as built would cost about **€300**, six times Coastline's budget. So v1 and v2 have nothing that runs every hour.
+- **Always-on parts dominate the bill.** My real cost from 16 Nov to 12 Dec was **€48.88**, and **91%** of it was the Kafka cluster on GKE and its node. Running all month, the platform as built would cost about **€280**, over five times Coastline's budget. So v1 and v2 have nothing that runs every hour.
 - **A switched-off cluster can still cost money.** Scaling GKE to zero nodes keeps the cluster, which is billed by the hour. My budget alert caught it at 50% (about €25 in 11 days), and I deleted it on 11 Dec.
 - **Same answer, very different cost.** In session 8, Spark batch computed on-time share per carrier in about 2 minutes for a few cents; a Kafka replay through Dataflow gave the same numbers in 1 h 46 min ([Lambda vs Kappa](docs/lambda-vs-kappa.md)).
 - **Reliability needs watching per lane.** 6 of 7 lanes meet the target, but SGSIN → BEANR is at 50% against 60%, mostly because of carriers ATL and ORS ([metrics](docs/metrics.md)).

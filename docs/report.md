@@ -51,7 +51,7 @@ What I changed in the design: I **removed Kafka, GKE, always-on Dataflow and Dat
 
 | Version | Cost per month | Budget | Fits? |
 |---|---|---|---|
-| Workshop platform, running 24/7 (Kafka on GKE + Dataflow) | about €300 | $60 | No, about 6 times over |
+| Workshop platform, running 24/7 (Kafka on GKE + Dataflow) | about €280 | $60 | No, over 5 times over |
 | **My design (v1)** | **about €5** | $60 | **Yes** |
 
 My real bill from 16 November to 12 December was **€48.88** before credits, almost all of it the GKE cluster. A budget alert at €50 (≈ $60, my account bills in euros) sends emails at 50%, 90% and a forecast of 100%, and it already caught one real problem.
