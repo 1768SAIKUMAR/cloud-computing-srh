@@ -1,0 +1,17 @@
+# AI use: Sessions 1 to 4
+
+Tool: Claude (chat). I used one Claude chat for the whole course, sessions 1 to 12 and the hand-in, so the notes for sessions 5 to 12 come from the same conversation. I typed and ran every command myself and made my own commits. Claude never had access to my Google Cloud project or my GitHub account.
+
+My usual prompt: "explain step by step, theory first, then the commands", then pasting my terminal output or a screenshot so Claude could check it.
+
+## Sessions 1 and 2: GCP fundamentals and storage
+- Used for: understanding projects, regions, IAM and Terraform, and the Terraform changes (the schedules table, a lifecycle rule on the bucket, the state backend).
+- What I did: ran terraform plan and apply in my own project (cc-saikumar), checked the row counts after loading, and kept terraform.tfvars and the state out of git.
+
+## Session 3: batch, streams and architecture patterns
+- Used for: drafts of docs/metrics.md, the architecture diagram and ADR 001 (Lambda with a thin, serverless speed layer), and delay_per_lane.sql for SHP06.
+- What I did: ran the SQL in BigQuery myself; the lane results in metrics.md (6 of 7 lanes meet the target, SGSIN to BEANR at 50%) are from my own query. I chose the design for Coastline's focus on cost.
+
+## Session 4: Docker and Kubernetes on GKE
+- Used for: understanding containers, Deployments, replicas and rollouts.
+- What I did: deployed the generator on my own GKE cluster; the kubectl output in docs/kubernetes.md (3 replicas, rollout history) is from my terminal.
