@@ -1,6 +1,6 @@
 # AI use: Sessions 1 to 4
 
-Tool: Claude (chat). I used one Claude chat for the whole course, sessions 1 to 12 and the hand-in, so the notes for sessions 5 to 12 come from the same conversation. I typed and ran every command myself and made my own commits. Claude never had access to my Google Cloud project or my GitHub account.
+Tool: Claude (chat). I used Claude throughout the course, sessions 1 to 12 and the hand-in. **In sessions 3 and 4, Claude made the commits and pull requests in my repo for me**; they are marked `Co-Authored-By: Claude` in the history (5b07f95, b9487ab, 5ddbac3, through pull requests #1 to #3, which I merged). From session 5 on, I typed and ran every command and made every commit myself.
 
 My usual prompt: "explain step by step, theory first, then the commands", then pasting my terminal output or a screenshot so Claude could check it.
 

@@ -1,6 +1,6 @@
 # AI use: Sessions 8 to 12, and the hand-in
 
-Tool: Claude (chat). I typed and ran every command myself and made my own commits and pushes. Claude never had access to my Google Cloud project or my GitHub account.
+Tool: Claude (chat). In these sessions I typed and ran every command myself and made my own commits and pushes; Claude only gave me explanations, text and commands. (In sessions 3 and 4 Claude made some commits for me, see sessions-01-04.md.)
 
 ## Session 8: Spark on Dataproc
 - Prompt: "explain step by step, theory first", help with the Spark job and the Kafka replay, and a draft of docs/lambda-vs-kappa.md.

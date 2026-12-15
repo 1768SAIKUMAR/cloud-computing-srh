@@ -2,7 +2,7 @@ Put the key prompts you used here, with what you changed in the output.
 
 ## My notes
 
-I used Claude (chat) throughout the course. I typed and ran every command myself and made my own commits.
+I used Claude (chat) throughout the course. In sessions 3 and 4 Claude made some commits and pull requests for me (marked `Co-Authored-By: Claude`); from session 5 on, I made every commit myself.
 
 - [Sessions 1 to 4](sessions-01-04.md): Google Cloud, Terraform, architecture, GKE
 - [Sessions 5 to 7](sessions-05-07.md): Kafka, Pub/Sub, Dataflow
