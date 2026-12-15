@@ -1,6 +1,6 @@
 # Freight platform for Coastline Fashion (SHP06)
 
-My project for **Cloud Computing and Data Architectures**, SRH University Hamburg, winter 2026. Built on Google Cloud (project `cc-saikumar`, region `europe-west3`) by Saikumar Chintala.
+My project for **Cloud Computing and Data Architectures**, SRH University Hamburg, winter 2026. Built on Google Cloud (project `cc-saikumar`, region `europe-west3`) by Sai Kumar Chintala.
 
 The course material (sessions, setup guides, the event generator) is kept from the course repo: see [COURSE_OVERVIEW.md](COURSE_OVERVIEW.md). Everything about my own platform is in `docs/`.
 
