@@ -75,5 +75,3 @@ The evolution brief takes the platform from one shipper to **25**: each shipper 
 **Migration** (`docs/redesign/migration-plan.md`) runs in five phases while the old platform keeps running. Tables are rebuilt from the raw archive and checked by row counts and by running the same reliability query on old and new. **The riskiest step** is moving live events to the new table: both subscriptions run side by side for a week, daily counts must match, and rollback is deleting the new subscription. Running both costs under €5.
 
 **The three biggest risks:** the cut-over losing or doubling events (above); a shipper seeing another's data (CI fails if a table has no access policy, and a test user for another shipper must see zero Coastline rows); and cost running away (budget alerts, the 100 MB cap and the runbook, already tested by a real forgotten cluster).
-
-[after the board: the questions I was asked, the feedback I got, and what I changed or would change because of it]
