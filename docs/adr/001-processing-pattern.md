@@ -1,7 +1,7 @@
 # ADR 001: Lambda with a thin, serverless speed layer
 
 ## Status
-Proposed
+Accepted
 
 Update 12 Dec 2026: the budget was raised to $60 per month. The decision stands: it already fitted $25.
 
