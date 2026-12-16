@@ -14,9 +14,8 @@ This is the platform you build in the workshops, in your own Google Cloud projec
 
 | Criterion | Weight | What a strong hand-in looks like |
 |---|---|---|
-| It works and meets the targets | 15% | It runs from your Terraform, and you've measured it against your launch customer's targets for freshness, reliability and budget. |
-| Your repo | 10% | Someone else could deploy it from your README. Your code and Terraform are clear, and nothing secret or generated is committed. |
-| Report sections 1 to 4 | 15% | You explain your choices and the trade-offs, using numbers from your own platform. The [report template](report-template.md) says what goes in each section. |
+| It works and meets the targets | 5% | It runs from your Terraform, and you've measured it against your launch customer's targets for freshness, reliability and budget. |
+| Report sections 1 to 4 | 35% | You explain your choices and the trade-offs, using numbers from your own platform. The [report template](report-template.md) says what goes in each section. |
 
 ## The redesign (15%)
 
@@ -40,12 +39,12 @@ You present the redesign at the board with your diagram, so you don't have to bu
 
 I score each criterion above on the same four levels as the board: missing 0, partial 0.4, solid 0.7 and excellent 1.0, times the criterion's weight.
 
-| Level | It works and meets the targets | Your repo | The report | Redesign hand-in |
-|---|---|---|---|---|
-| Missing | It doesn't deploy, or nothing is measured | No README, or the code doesn't match what's described | Lists the services and what they do | Missing pieces, or no link to the brief |
-| Partial | It runs, but targets are claimed rather than measured | A README, but someone else couldn't deploy from it | Explains the choices, but not what was rejected | A diagram and ADRs, but no cost or migration |
-| Solid | It runs from Terraform, and each target is measured | Deploys from the README, with clear code and Terraform | Trade-offs, backed by numbers from your own platform | Each change tied to the brief, costed, with a migration plan that works |
-| Excellent | Measured against every target, with any miss explained and a fix proposed | Clean and easy to change, such as variables for the project, sensible modules and a working teardown | Every choice tied back to the launch customer's targets, and honest about what failed and what you changed | Knows the riskiest step and the rollback, and shows what changed after the board |
+| Level | It works and meets the targets | The report | Redesign hand-in |
+|---|---|---|---|
+| Missing | It doesn't deploy, or nothing is measured | Lists the services and what they do | Missing pieces, or no link to the brief |
+| Partial | It runs, but targets are claimed rather than measured | Explains the choices, but not what was rejected | A diagram and ADRs, but no cost or migration |
+| Solid | It runs from Terraform, and each target is measured | Trade-offs, backed by numbers from your own platform | Each change tied to the brief, costed, with a migration plan that works |
+| Excellent | Measured against every target, with any miss explained and a fix proposed | Every choice tied back to the launch customer's targets, and honest about what failed and what you changed | Knows the riskiest step and the rollback, and shows what changed after the board |
 
 ## The board (35%)
 
