@@ -14,8 +14,8 @@ This is the platform you build in the workshops, in your own Google Cloud projec
 
 | Criterion | Weight | What a strong hand-in looks like |
 |---|---|---|
-| It works and meets the targets | 5% | It runs from your Terraform, and you've measured it against your launch customer's targets for freshness, reliability and budget. |
-| Report sections 1 to 4 | 35% | You explain your choices and the trade-offs, using numbers from your own platform. The [report template](report-template.md) says what goes in each section. |
+| It works and meets the targets | 15% | It runs from your Terraform, and you've measured it against your launch customer's targets for freshness, reliability and budget. |
+| Report sections 1 to 4 | 25% | You explain your choices and the trade-offs, using numbers from your own platform. The [report template](report-template.md) says what goes in each section. |
 
 ## The redesign (15%)
 
