@@ -8,9 +8,9 @@ Tool: Claude (chat), the same as in earlier sessions. I made every commit and pu
 - What I checked and changed: every number against my own files and bill (€48.88, 91%, 16-minute replay lag, 6 of 7 lanes, €22 for 25 shippers). Claude's first way of estimating a full production month (about €300, read from a chart) was wrong, because part of the bill fell in December; we redid it at list price for 730 hours (about €280), and I corrected it in six files.
 
 ## Board slides and practice
-- Prompt: "create the board slides from my repo, matching Shyam's marking", then changes to the design, simpler speaker notes, and "score my voice notes slide by slide".
-- Used for: the 13-slide deck, the speaker notes, and practice answers to likely questions (what Lambda means, Pub/Sub vs Kafka, how I got $1 per shipper, what happens at 100 shippers, what I'd do with an unlimited budget).
-- What I changed: I removed animations I didn't want, asked for slides 8 and 9 to be four short points each so I could present them in my own words, and removed the backup slides. I presented the talk myself.
+- Prompt: "create the board slides from my repo, matching Shyam's marking", then changes to the design, and "score my voice notes slide by slide".
+- Used for: the 13-slide deck and practice answers to likely questions (what Lambda means, Pub/Sub vs Kafka, how I got $1 per shipper, what happens at 100 shippers, what I'd do with an unlimited budget).
+- What I changed: I removed animations I didn't want, kept slides 8 and 9 to four short points each so I could present them in my own words, and removed the backup slides. I presented the talk myself.
 
 ## CI (Session 10)
 - Prompt: "check my repo against all the session tasks".
