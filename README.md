@@ -51,6 +51,7 @@ The evolution brief asks for 25 shippers, cost per shipper, 99.5% uptime, a bigg
 | Workshop write-ups | [kubernetes](docs/kubernetes.md), [Kafka](docs/kafka.md), [Pub/Sub](docs/pubsub.md), [Dataflow](docs/dataflow.md), [Lambda vs Kappa](docs/lambda-vs-kappa.md), [lakehouse](docs/week-3.md) |
 | Code | [docs/reliability.sql](docs/reliability.sql), [docs/transforms.py](docs/transforms.py), [Databricks notebook](docs/freight-lakehouse.ipynb) |
 | Terraform | `sessions/*/starter/` (01, 02, 04, 06, 07, 08, 10) |
+| Board slides (18 Dec) | [online](https://claude.ai/artifact/KKMBVqLueCeXUKE6Bct8BC) · [PowerPoint](docs/board-slides.pptx) |
 | How I used AI | [project/prompts/](project/prompts/) |
 
 ## 4. What I learned from v1, and what v2 does about it
