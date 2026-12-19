@@ -146,4 +146,4 @@ flowchart LR
 
 **The three biggest risks:** the cut-over losing or doubling events (above); a shipper seeing another's data (CI fails if a table has no access policy, and a test user for another shipper must see zero Coastline rows); and cost running away (budget alerts, the 100 MB cap and the runbook, already tested by a real forgotten cluster).
 
-[after the board…]
+**After the board.** Shyam asked what happens if the number of shippers keeps growing beyond 25, and which part of v2 I would focus on. The core holds: Pub/Sub and BigQuery scale without servers, and each extra shipper adds about €0.50 a month, so 100 shippers would cost roughly €60 a month. The part I'd watch first is **tenancy**: every shipper needs its own row-access policy on every table, one wrong policy shows a shipper another's data, and BigQuery allows at most 400 row-access policies per table. After that come **query cost**, already the biggest line, and **the team's time** for onboarding and support. I added this to `docs/architecture/v2.md` ("If shippers keep growing").
